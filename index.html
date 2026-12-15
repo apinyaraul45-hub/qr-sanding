@@ -336,36 +336,20 @@
         statusEl.className = '';
 
 
-        google.script.run
-
-          .withSuccessHandler(function (resp) {
-
-            if (resp === 'ok') {
-
-              statusEl.textContent = 'บันทึกเรียบร้อย';
-              statusEl.className = 'success';
-
-            } else {
-
-              statusEl.textContent =
-                'เกิดข้อผิดพลาด: ' + resp;
-
-              statusEl.className = 'error';
-
-            }
-
-          })
-
-          .withFailureHandler(function (err) {
-
-            statusEl.textContent =
-              'Error: ' + err.message;
-
-            statusEl.className = 'error';
-
-          })
-
-          .saveData(payload);
+        const button = document.querySelector('#dataForm button');
+        button.disabled = true;
+        const requestId = crypto.randomUUID();
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = 'https://script.google.com/macros/s/AKfycbxnV9PFr7PC3ySdOy1b1Lr6qb2_-jcSvQyXmLLvfVcCORzHZEgHeldmE0onF5KdvF4e/exec';
+        form.target = '_self';
+        const field = document.createElement('input');
+        field.type = 'hidden';
+        field.name = 'payload';
+        field.value = JSON.stringify({...payload, requestId});
+        form.appendChild(field);
+        document.body.appendChild(form);
+        form.submit();
 
       });
 
